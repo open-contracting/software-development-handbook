@@ -94,7 +94,7 @@ If you use a translation tool:
 
             crowdin project list -i 1
 
-      #. Create the configuration file, using ``manage.py`` from `data-support <https://github.com/open-contracting/data-support/blob/main/manage.py>`__:
+      #. Create the configuration file, using ``manage.py`` from `aviary <https://github.com/open-contracting/aviary/blob/main/manage.py>`__:
 
          .. code-block:: bash
 
@@ -200,7 +200,7 @@ If you use a translation tool, whenever a new PO file is added, you must update 
    .. tab-item:: Crowdin
       :sync: crowdin
 
-      Using ``manage.py`` from `data-support <https://github.com/open-contracting/data-support/blob/main/manage.py>`__:
+      Using ``manage.py`` from `aviary <https://github.com/open-contracting/aviary/blob/main/manage.py>`__:
 
       .. code-block:: bash
 
