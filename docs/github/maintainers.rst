@@ -63,10 +63,10 @@ Onboard consultants / Start a project
          If consultants need to make changes that require Admin privileges, instead, ask the consultants for instructions to make the changes yourself.
 
 #. Add the new repositories to the `appropriate rulesets <https://github.com/organizations/open-contracting/settings/rules>`__, as described in :ref:`workflow-contexts`
-#. If the repository has a ``requirements_dev.txt`` file, so that the :ref:`lint.yml workflow<linting-ci>` auto-fixes requirements files:
+#. If the repository has a ``requirements.in`` or ``requirements_dev.txt`` file at its root, so that the :ref:`lint.yml workflow<linting-ci>` auto-fixes requirements files:
 
    #. Install the `open-contracting-requirements <https://github.com/organizations/open-contracting/settings/installations/162530796>`__ app on the new repositories
-   #. Add the new repositories to the ``APP_CLIENT_ID`` and ``APP_PRIVATE_KEY`` secrets, in both the `Actions <https://github.com/organizations/open-contracting/settings/secrets/actions>`__ and `Dependabot <https://github.com/organizations/open-contracting/settings/secrets/dependabot>`__ stores
+   #. Add the new repositories to the ``APP_PRIVATE_KEY`` secret in both the `Actions <https://github.com/organizations/open-contracting/settings/secrets/actions>`__ and `Dependabot <https://github.com/organizations/open-contracting/settings/secrets/dependabot>`__ stores
    #. Pass the secrets to the workflow:
 
       .. code-block:: yaml
