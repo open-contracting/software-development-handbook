@@ -6,6 +6,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@COMMIT # VERSION
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@COMMIT # VERSION
         with:
           python-version-file: .python-version

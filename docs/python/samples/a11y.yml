@@ -11,6 +11,8 @@ jobs:
         shell: bash
         run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
       - uses: actions/checkout@COMMIT # VERSION
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@COMMIT # VERSION
       - uses: actions/setup-node@COMMIT # VERSION
         with:

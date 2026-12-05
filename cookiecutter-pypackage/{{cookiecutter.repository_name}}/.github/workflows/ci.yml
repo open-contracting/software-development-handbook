@@ -1,12 +1,10 @@
 name: CI
-on:
-  push:
-    branches: [main]
-  pull_request:
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   test:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
 {%- if cookiecutter.os_independent == "y" %}
     {%- raw %}
     runs-on: ${{ matrix.os }}

@@ -1,8 +1,5 @@
 name: Publish to PyPI
-on:
-  push:
-    branches: [main]
-    tags: ['*']
+on: push
 jobs:
   build:
     permissions:
