@@ -113,13 +113,20 @@ To protect against supply chain attacks, set in ``pnpm-workspace.yaml``:
    minimumReleaseAge: 10080
    trustPolicy: no-downgrade
 
-``no-downgrade`` has false positives if packages drop provenance attestation. Exclude the versions that ``pnpm install`` reports:
+If ``pnpm install`` reports a trust downgrade for a package, find the package that depends on it (``pnpm why REPORTED-PACKAGE``), and upgrade or downgrade that package to a version whose dependencies have provenance.
+
+Otherwise, exclude the reported package from the trust policy, by name (not version) and with a comment, only if all of these are true:
+
+-  A major organization publishes it.
+-  Its recent versions all lack provenance, because of how it's published (not a one-time lapse).
+-  Upgrading or downgrading the package that depends on it doesn't avoid the problem, or isn't practical.
+
+For example, Google publishes ``chromium-bidi``, which ``puppeteer`` 25 depends on, from Chromium's infrastructure, without provenance:
 
 .. code-block:: yaml
 
    trustPolicyExclude:
-     - chokidar@4.0.3
-     - semver@6.3.1
+     - chromium-bidi # Published from Chromium, without provenance
 
 By default, pnpm enables ``minimumReleaseAge`` (1 day) and ``blockExoticSubdeps`` (prevents transitive dependencies from using git or tarballs).
 
