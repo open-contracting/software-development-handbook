@@ -10,13 +10,13 @@ jobs:
       - name: Disable AppArmor  # https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md
         shell: bash
         run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@COMMIT # VERSION
+      - uses: pnpm/action-setup@COMMIT # VERSION
+      - uses: actions/setup-node@COMMIT # VERSION
         with:
           node-version: 22
           cache: pnpm
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@COMMIT # VERSION
         with:
           python-version-file: .python-version
           cache: pip

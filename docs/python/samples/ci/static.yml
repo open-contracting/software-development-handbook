@@ -5,8 +5,8 @@ jobs:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@COMMIT # VERSION
+      - uses: actions/setup-python@COMMIT # VERSION
         with:
           python-version-file: .python-version
           cache: pip

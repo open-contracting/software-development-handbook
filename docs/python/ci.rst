@@ -196,6 +196,8 @@ Set the image tag to the version used in production.
 Templates
 ~~~~~~~~~
 
+The samples in this handbook write ``COMMIT # VERSION`` for each action: replace it with the latest release's commit and version.
+
 Applications
 ^^^^^^^^^^^^
 
