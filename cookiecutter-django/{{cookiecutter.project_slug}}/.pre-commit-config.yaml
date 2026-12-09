@@ -22,3 +22,7 @@ repos:
         name: pip-compile requirements_dev.in
         args: [requirements_dev.in, -o, requirements_dev.txt]
         files: ^requirements(_base|_dev)?\.(in|txt)$
+      - id: pip-compile
+        name: pip-compile docs/requirements.in
+        args: [docs/requirements.in, -o, docs/requirements.txt]
+        files: ^(requirements_base\.txt|docs/requirements\.(in|txt))$
