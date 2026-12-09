@@ -124,8 +124,6 @@ Configure the project
       .. literalinclude:: ../../cookiecutter-django/{{cookiecutter.project_slug}}/docs/requirements.in
          :caption: docs/requirements.in
 
-      Compile ``docs/requirements.txt`` from ``docs/requirements.in``, like the other :doc:`requirements files<requirements>`, and add a ``pip-compile`` hook for it after the others in ``.pre-commit-config.yaml``. This keeps the documentation's requirements in step with the application's, and GitHub's dependency graph in step with Read the Docs builds.
-
    .. tab-item:: Package
 
       .. literalinclude:: ../../cookiecutter-pypackage/{{cookiecutter.repository_name}}/.readthedocs.yaml
