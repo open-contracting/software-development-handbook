@@ -121,7 +121,7 @@ Only a workflow triggered by ``push`` or ``pull_request`` reports a context on a
         - Job ID
         - Context
         - Ruleset
-      * - ``lint.yml``
+      * - ``lint.yml``, ``rust.yml``
         - ``lint``
         - ``lint / build``
         - Require status check to pass: lint
@@ -172,6 +172,12 @@ Only a workflow triggered by ``push`` or ``pull_request`` reports a context on a
           steps:
             - if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
               run: exit 1
+
+   .. warning::
+
+      If a repository has a summary ``build`` job, no other workflow in it should have a ``build`` job that runs on pull requests.
+
+      A summary job reports its context only once the jobs it needs finish. If another job by the same name succeeds first, the ruleset is satisfied, and the pull request can merge before the summary job reports.
 
 #. Add the repository to the matching `ruleset <https://github.com/organizations/open-contracting/settings/rules>`__, to require the context.
 #. If the repository has no ``lint.yml`` workflow, add it to the ``lint`` ruleset's exclusion list, as that ruleset targets all repositories.

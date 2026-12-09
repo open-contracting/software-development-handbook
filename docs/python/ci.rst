@@ -314,32 +314,3 @@ Find repositories with ``LC_MESSAGES`` directories but without ``i18n.yml`` file
 .. code-block:: bash
 
    find . -name LC_MESSAGES ! -path '*/en/*' -exec bash -c 'if [[ -z $(find $(echo {} | cut -d/ -f2) -name i18n.yml) ]]; then echo {}; fi' \;
-
-Reference
----------
-
-The following prevents GitHub Actions from running a workflow twice when pushing to the branch of a pull request:
-
-.. code-block:: yaml
-
-   if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository }}
-
-.. note::
-
-   A common configuration for GitHub Actions is:
-
-   .. code-block:: yaml
-
-      on:
-        push:
-          branches: [main, master]
-        pull_request:
-          branches: [main, master]
-
-   However, this means the workflow won't run for:
-
-   -  repositories without ``main`` or ``master`` branches, like some standards repositories (``1.0``, ``1.0-dev``, etc.).
-   -  a push to a PR branch, whose base branch isn't ``main`` or ``master``. We sometimes create PRs against other branches, like during a major rewrite.
-   -  a push to a non-PR branch. We sometimes open a PR only when ready for review, but still benefit from the workflow's result.
-
-   Therefore, we use ``on: [push, pull_request]``, and use the above condition to avoid duplicate runs.

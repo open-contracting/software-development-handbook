@@ -100,6 +100,11 @@ Create a ``.github/workflows/ci.yml`` file. As a base, use:
 .. literalinclude:: samples/ci.yml
    :language: yaml
 
+Create a ``.github/workflows/lint.yml`` file. In most cases, you can reuse the `rust <https://github.com/open-contracting/.github/blob/main/.github/workflows/rust.yml>`__ workflow, like:
+
+.. literalinclude:: samples/lint.yml
+   :language: yaml
+
 Release process
 ---------------
 

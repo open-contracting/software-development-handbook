@@ -1,0 +1,10 @@
+name: Lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lint:
+    uses: open-contracting/.github/.github/workflows/rust.yml@main
+    permissions:
+      contents: read

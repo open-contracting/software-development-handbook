@@ -341,7 +341,10 @@ Create a ``.github/workflows/js.yml`` file. In most cases, you can reuse the `js
 .. code-block:: yaml
 
    name: Lint JavaScript
-   on: [push, pull_request]
+   on:
+     push:
+       branches: [main]
+     pull_request:
    jobs:
      lint:
        uses: open-contracting/.github/.github/workflows/js.yml@main
