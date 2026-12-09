@@ -148,7 +148,7 @@ Only a workflow triggered by ``push`` or ``pull_request`` reports a context on a
       * - N/A
         - ``build``
         - ``build``
-        - Require status check to pass: build (ci, pypi, a11y, php, lint rust)
+        - Require status check to pass: build (ci, a11y, php)
 
 #. If the workflow has a matrix job or multiple jobs, add a ``build`` job that summarizes them:
 
