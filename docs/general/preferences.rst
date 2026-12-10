@@ -92,6 +92,7 @@ Miscellaneous
 -  Fixer (currency conversion)
 -  `Hetzner <https://konsoleh.hetzner.com>`__ (.eu registrar)
 -  Memcached (page caching)
+-  `Pagefind <https://pagefind.app>`__ (search on static sites)
 -  Power BI (business intelligence)
 -  RabbitMQ (message broker)
 
