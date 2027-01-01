@@ -113,7 +113,7 @@ Release process
 
    -  All tests pass on continuous integration
    -  The version number is correct in ``pyproject.toml`` and ``docs/conf.py`` (if present)
-   -  The changelog is up-to-date and dated
+   -  The changelog is up-to-date and dated, and the sections are in `Keep a Changelog <https://keepachangelog.com/en/1.1.0/>`__ order: Added, Changed, Deprecated, Removed, Fixed, Security
 
 #. Tag the release, replacing ``x.y.z`` twice:
 
